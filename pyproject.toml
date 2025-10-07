@@ -1,0 +1,54 @@
+[project]
+name = "permuted-mnist"
+version = "0.1.0"
+description = "Participant to the 1 Minute Permuted MNIST ML-Arena Challenge"
+readme = "README.md"
+
+classifiers = [
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3.12",
+    "Development Status :: 3 - Alpha",
+]
+
+authors = [{ name = "Pierre Fontbonne", email = "pierre.fontbonne@etu.sorbonne-universite.fr" }]
+maintainers = [
+    { name = "Pierre Fontbonne", email = "pierre.fontbonne@etu.sorbonne-universite.fr" },
+]
+license = "MIT"
+
+requires-python = ">=3.12"
+dependencies = [
+    "imbalanced-learn>=0.14.0",
+    "numpy>=2.3.3",
+    "pydantic>=2.11.10",
+    "scikit-image>=0.25.2",
+    "scikit-learn>=1.7.2",
+]
+
+[project.scripts]
+stac-fastapi-static = "permuted_mnist.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/21404828/permuted-mnist"
+Documentation = "https://github.com/21404828/permuted-mnist"
+Repository = "https://github.com/21404828/permuted-mnist"
+Issues = "https://github.com/21404828/permuted-mnist"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = [
+    "permuted_mnist",
+    "permuted_mnist.agent",
+    "permuted_mnist.agent.common",
+    "permuted_mnist.data",
+    "permuted_mnist.env",
+    "permuted_mnist.evaluation",
+]
+
+[tool.setuptools.package-data]
+"*" = ["permuted_mnist/data/*.npy"]
