@@ -31,7 +31,7 @@ uv pip install /path/to/build/permuted_mnist*.whl
 or run the Docker image (once built)
 
 ``` bash
-docker run permuted_mnist:dev --help
+docker run permuted_mnist:dev evaluate --agent knn
 ```
 
 Note : Don't forget to mount a `--volume` if you run predictions.
@@ -103,3 +103,5 @@ uv build
 ```bash
 docker build --tag permuted_mnist:dev .
 ```
+
+Note : We switched to a larger ubuntu-based image so that scipy doesn't need to recompile (and eventually still depend on missing shared libraries -- looking at you alpine)
