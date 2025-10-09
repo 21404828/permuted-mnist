@@ -1,24 +1,16 @@
-from sklearn.kernel_approximation import Nystroem, RBFSampler, PolynomialCountSketch
+from sklearn.kernel_approximation import Nystroem
 from sklearn.linear_model import SGDClassifier
-# from sklearn.pipeline import Pipeline
-from imblearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import Pipeline
 from sklearn.decomposition import PCA
 
-from .protocol import Agent
-from .common import (
-    Downsampler,
-    Subsampler,
-    RotationAugmenter,
-    TranslationAugmenter
-)
+from .protocol import make_sklearn_agent
 
-# Already optimized but far worse than polynomial kernel
+# Optimized with a gaussian kernel, but far worse than polynomial one
 # model = Pipeline([
 #     ("feature_map", Nystroem(
 #         kernel="rbf",
 #         gamma=0.02,
-#         n_components=2000, 
+#         n_components=2000,
 #         n_jobs=2,
 #         random_state=42
 #     )),
@@ -36,7 +28,7 @@ model = Pipeline([
         kernel="polynomial",
         gamma=0.02,
         degree=3,
-        n_components=3500, 
+        n_components=2500, # 3500 for best results, but blows up the 1 minute deadline (on the CI machine, runs just fine in ~25s on mine)
         n_jobs=2,
         random_state=42
     )),
@@ -47,7 +39,7 @@ model = Pipeline([
     ))
 ])
 
-NystroemSVMAgent = Agent.from_sklearn(model)
+NystroemSVMAgent = make_sklearn_agent(model)
 """An agent that uses a polynomial feature map and SGD classifier to approximate a quicker SVM.
 
 Now starting of with a linear PCA (which I do not understand why it performs better when placed before the feature map).

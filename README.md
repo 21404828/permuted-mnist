@@ -12,20 +12,44 @@ An example of exploration an baseline agent can be found in the [demo repository
 
 ## Quickstart
 
-#### Installation
+#### Usage
+
+Requires python3.12+, see [Contributing](#contributing) as we don't publish builds to pypi or any container registry.
+
+Install (once built) with 
+
+```bash
+pip install /path/to/build/permuted_mnist*.whl
+```
+
+or 
+
+```bash
+uv pip install /path/to/build/permuted_mnist*.whl
+```
+
+or run the Docker image (once built)
+
+``` bash
+docker run permuted_mnist:dev --help
+```
+
+Note : Don't forget to mount a `--volume` if you run predictions.
+
+## Contributing
 
 We use python3.12+ and the package and project manager [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
-Install the dependencies
+Install the dependencies (with extras to be able to run the test suite)
 
 ```bash
-uv sync
+uv sync --extra dev
 ```
 
-Then run the current evaluation with
+Then run the CLI with
 
 ```bash
-uv run permuted_mnist
+uv run permuted_mnist --help
 ```
 
 #### Project Structure
@@ -33,19 +57,25 @@ uv run permuted_mnist
 - `permuted_mnist/agent/` : Agent code.
 - `permuted_mnist/{env,data}/` : The data and environment provided by ML-Arena.
 - `permuted_mnist/evaluation/` : Evaluation logic **WIP**.
+- `submissions/<name>/agent.py` : Submitted agents.
+- `test/` : Tests
 
+#### Test Suite
 
-## Research & Current Benchmark
+Run the test suite with 
 
-```
-================================================================================
-PERFORMANCE COMPARISON
-================================================================================
-Agent                Mean Acc     Std Acc      Min Acc      Max Acc      Total Time  
---------------------------------------------------------------------------------
-nystroem-svm         98.32%       0.00%        98.32%       98.32%       30.78s
-rbf-svm              96.75%       0.00%        96.75%       96.75%       17.87s
-svm                  98.35%       0.00%        98.35%       98.35%       60.58s
+```bash
+uv run pytest -vv --log-cli-level DEBUG
 ```
 
-I don't think non-nn models will get us much further than that (in less than 60s).
+#### Python Build
+
+```bash
+uv build
+```
+
+#### Docker Build
+
+```bash
+docker build --tag permuted_mnist:dev .
+```

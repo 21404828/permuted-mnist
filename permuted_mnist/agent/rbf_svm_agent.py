@@ -1,12 +1,8 @@
-from sklearn.kernel_approximation import Nystroem, RBFSampler
+from sklearn.kernel_approximation import RBFSampler
 from sklearn.linear_model import SGDClassifier
 from sklearn.pipeline import Pipeline
 
-from .protocol import Agent
-from .common import (
-    Downsampler,
-    Subsampler
-)
+from .protocol import make_sklearn_agent
 
 model = Pipeline([
     ("feature_map", RBFSampler(
@@ -21,5 +17,5 @@ model = Pipeline([
     ))
 ])
 
-RBFSVMAgent = Agent.from_sklearn(model)
+RBFSVMAgent = make_sklearn_agent(model)
 """Like the NystroemSVMAgent, this is an approximation of an SVM. The gaussian kernel used here performs worst than the polynomial so it was given up."""

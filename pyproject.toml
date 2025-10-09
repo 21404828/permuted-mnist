@@ -20,11 +20,16 @@ license = "MIT"
 
 requires-python = ">=3.12"
 dependencies = [
-    "imbalanced-learn>=0.14.0",
-    "numpy>=2.3.3",
-    "pydantic>=2.11.10",
-    "scikit-image>=0.25.2",
-    "scikit-learn>=1.7.2",
+    "imbalanced-learn",
+    "numpy",
+    "pydantic",
+    "scikit-image",
+    "scikit-learn",
+]
+
+[dependency-groups]
+dev = [
+  "pytest",
 ]
 
 [project.scripts]
@@ -45,9 +50,9 @@ packages = [
     "permuted_mnist",
     "permuted_mnist.agent",
     "permuted_mnist.agent.common",
-    "permuted_mnist.data",
     "permuted_mnist.env",
     "permuted_mnist.evaluation",
+    "submissions"
 ]
 
 [tool.setuptools.package-data]

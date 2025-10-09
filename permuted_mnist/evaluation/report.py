@@ -58,7 +58,19 @@ class AgentReport(BaseModel):
         
         with open(os.path.join(".cache", f"{self.name}.json"), "w") as file_pipe:
             return file_pipe.write(self.model_dump_json())
-
+        
+    def __str__(self) -> str:
+        return (
+            f"\n{'Agent':<20} {'Mean Acc':<12} {'Std Acc':<12} {'Min Acc':<12} {'Max Acc':<12} {'Total Time':<12}"
+            f"\n{'-'*80}"
+            "\n"
+            f"{self.name:<20} "
+            f"{self.mean_accuracy:<12.2%} "
+            f"{self.std_accuracy:<12.2%} "
+            f"{self.min_accuracy:<12.2%} "
+            f"{self.max_accuracy:<12.2%} "
+            f"{self.total_time:<12.2f}s"
+        )
 
 class AgentReportComparison():
 
