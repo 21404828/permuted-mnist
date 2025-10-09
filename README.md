@@ -36,6 +36,30 @@ docker run permuted_mnist:dev --help
 
 Note : Don't forget to mount a `--volume` if you run predictions.
 
+#### Usage Example
+
+```bash
+uv run permuted_mnist evaluate --agent knn
+```
+
+```
+Agent                Mean Acc     Std Acc      Min Acc      Max Acc      Total Time  
+--------------------------------------------------------------------------------
+knn                  97.40%       0.00%        97.40%       97.40%       5.72s
+```
+
+```bash
+uv run permuted_mnist evaluate --agent nystroem-svm-knn
+```
+
+```
+Agent                Mean Acc     Std Acc      Min Acc      Max Acc      Total Time  
+--------------------------------------------------------------------------------
+nystroem-svm-knn     98.36%       0.00%        98.36%       98.36%       18.36s
+```
+
+See `--help` for more options.
+
 ## Contributing
 
 We use python3.12+ and the package and project manager [uv](https://docs.astral.sh/uv/getting-started/installation/).
