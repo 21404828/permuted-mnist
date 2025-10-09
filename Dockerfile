@@ -1,8 +1,8 @@
 ARG PYTHON_VERSION=3.12
 
-FROM python:${PYTHON_VERSION}-alpine AS build
+FROM python:${PYTHON_VERSION} AS build
 
-RUN apk --no-cache add curl
+RUN apt install -y curl
 
 ENV CURL_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
 
@@ -19,7 +19,7 @@ COPY ./uv.lock ./uv.lock
 
 RUN uv sync --compile --locked --no-cache --no-install-project --no-default-groups
 
-FROM python:${PYTHON_VERSION}-alpine
+FROM python:${PYTHON_VERSION}
 
 WORKDIR /app
 
