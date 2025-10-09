@@ -64,10 +64,10 @@ See `--help` for more options.
 
 We use python3.12+ and the package and project manager [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
-Install the dependencies (with extras to be able to run the test suite)
+Install the dependencies
 
 ```bash
-uv sync --extra dev
+uv sync
 ```
 
 Then run the CLI with
