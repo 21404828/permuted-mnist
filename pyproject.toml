@@ -29,6 +29,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+  "matplotlib>=3.10.7",
   "pytest",
 ]
 

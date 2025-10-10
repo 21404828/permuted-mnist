@@ -61,7 +61,7 @@ class AgentReport(BaseModel):
         
     def __str__(self) -> str:
         return (
-            f"\n{'Agent':<20} {'Mean Acc':<12} {'Std Acc':<12} {'Min Acc':<12} {'Max Acc':<12} {'Total Time':<12}"
+            f"{'Agent':<20} {'Mean Acc':<12} {'Std Acc':<12} {'Min Acc':<12} {'Max Acc':<12} {'Total Time':<12}"
             f"\n{'-'*80}"
             "\n"
             f"{self.name:<20} "

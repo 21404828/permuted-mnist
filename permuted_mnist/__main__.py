@@ -9,7 +9,7 @@ import argparse
 import numpy as np
 
 from permuted_mnist.env import DataLoader, Env
-from permuted_mnist.evaluation import evaluate, AgentReportComparison
+from permuted_mnist.evaluation import evaluate, AgentReportComparison, metric
 from permuted_mnist.agent import (
     SVMAgent,
     NystroemSVMAgent,
@@ -123,12 +123,12 @@ if __name__ == "__main__":
             print(str(error))
             exit(1)
 
-        train_env = Env(n=1, permute_labels=False, permute_pixels=False)
+        train_env = Env(1, permute_labels=False, permute_pixels=False)
         train_task = next(train_env)
 
         logger.info(f"Training agent '{agent_name}'")
         agent.train(train_task.X_train, train_task.y_train)
-        logger.debug(f"Trained agent accuracy : {train_env.evaluate(agent.predict(train_task.X_test), train_task.y_test)}")
+        logger.debug(f"Trained agent accuracy : {metric(agent.predict(train_task.X_test), train_task.y_test)}")
 
         for file, image, label in zip(files, X_test, y_test):
             print(f"{file} : {str(label)} predicted as {str(agent.predict(np.array([image]))[0])}")
