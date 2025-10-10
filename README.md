@@ -16,30 +16,18 @@ An example of exploration an baseline agent can be found in the [demo repository
 
 Requires python3.12+, see [Contributing](#contributing) as we don't publish builds to pypi or any container registry.
 
-Install (once built) with 
+Run with 
 
 ```bash
-pip install /path/to/build/permuted_mnist*.whl
+permutated_mnist <command>                  # If built and installed
+uv run permutated_mnist <command>           # If dev
+docker run permutated_mnist:dev <command>   # If built (image)
 ```
 
-or 
+#### Evaluating an Agent on Tasks provided by the ML Arena Challenge 
 
 ```bash
-uv pip install /path/to/build/permuted_mnist*.whl
-```
-
-or run the Docker image (once built)
-
-``` bash
-docker run permuted_mnist:dev evaluate --agent knn
-```
-
-Note : Don't forget to mount a `--volume` if you run predictions.
-
-#### Usage Example
-
-```bash
-uv run permuted_mnist evaluate --agent knn
+permuted_mnist evaluate --agent knn
 ```
 
 ```
@@ -49,7 +37,7 @@ knn                  97.40%       0.00%        97.40%       97.40%       5.72s
 ```
 
 ```bash
-uv run permuted_mnist evaluate --agent nystroem-svm-knn
+permuted_mnist evaluate --agent nystroem-svm-knn
 ```
 
 ```
@@ -58,7 +46,39 @@ Agent                Mean Acc     Std Acc      Min Acc      Max Acc      Total T
 nystroem-svm-knn     98.36%       0.00%        98.36%       98.36%       18.36s
 ```
 
-See `--help` for more options.
+Other options include :
+
+- `-n` : The number of tasks to simulate (defaults to 1)
+- `--seed` : The rng seed to use (defaults to None)
+
+#### Generating a Sample & Running Predictions
+
+```bash
+permuted_mnist sample
+```
+
+..extracts an image from the MNIST dataset into the current working directory..
+
+Other options include :
+
+- `-n` : Number of samples to extract
+- `--dir` : Directory to extract them into
+
+```bash
+permuted_mnist predict --agent nystroem-svm-knn
+```
+
+```
+6-6284110547418876324.png : 6 predicted as 6
+7-5151828496258240127.png : 7 predicted as 7
+```
+
+...predicts the label of all images found in the current working directory.
+
+Other options include :
+
+- `--file` : Path to image file (or directory containing image files) to predict
+
 
 ## Contributing
 
@@ -76,6 +96,20 @@ Then run the CLI with
 uv run permuted_mnist --help
 ```
 
+#### Python Build
+
+```bash
+uv build
+```
+
+#### Docker Build
+
+```bash
+docker build --tag permuted_mnist:dev .
+```
+
+Note : We switched to a larger ubuntu-based image so that scipy doesn't need to recompile (and eventually still depend on missing shared libraries -- looking at you alpine)
+
 #### Project Structure
 
 - `permuted_mnist/agent/` : Agent code.
@@ -91,17 +125,3 @@ Run the test suite with
 ```bash
 uv run pytest -vv --log-cli-level DEBUG
 ```
-
-#### Python Build
-
-```bash
-uv build
-```
-
-#### Docker Build
-
-```bash
-docker build --tag permuted_mnist:dev .
-```
-
-Note : We switched to a larger ubuntu-based image so that scipy doesn't need to recompile (and eventually still depend on missing shared libraries -- looking at you alpine)
