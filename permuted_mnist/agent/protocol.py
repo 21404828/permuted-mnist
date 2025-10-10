@@ -57,6 +57,7 @@ def make_sklearn_agent(model: Pipeline) -> Type[Agent]:
 
         def __init__(self, **kwargs):
             self.kwargs = kwargs
+            self.reset()
 
         def reset(self):
             self.model = clone(model)
