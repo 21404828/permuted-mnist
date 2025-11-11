@@ -1,5 +1,4 @@
 from typing import (
-    Optional,
     NamedTuple
 )
 
@@ -7,6 +6,8 @@ import logging
 
 import numpy as np
 import time
+
+import psutil
 
 from ..env import (
     Task
@@ -24,6 +25,8 @@ class TrainPredictResult(NamedTuple):
     train_time: float
     predict_time: float
 
+    max_memory_usage: float
+
 class TrainPredictConfidenceResult(NamedTuple):
     predictions: np.ndarray
     confidences: np.ndarray
@@ -34,6 +37,9 @@ class TrainPredictConfidenceResult(NamedTuple):
     predict_time: float
     predict_confidence_time: float
 
+    max_memory_usage: float
+
+
 def train_predict(
     agent: Agent,
     task: Task,
@@ -41,24 +47,31 @@ def train_predict(
 ) -> TrainPredictResult:
     agent.reset()
 
+    memory_usage = psutil.Process().memory_info().rss / 1_000_000
+
     start_time = time.time()
     agent.train(task.X_train, task.y_train)
     train_time = time.time() - start_time
-    logger.debug(f"'{agent_name}' training time: {train_time:.2f}s")
+    logger.debug(f"'{agent_name}' training time: {train_time:.2f}s {memory_usage=:.2f}MB")
+
+    memory_usage = max(memory_usage, psutil.Process().memory_info().rss / 1_000_000)
 
     start_time = time.time()
     predictions = agent.predict(task.X_test)
     predict_time = time.time() - start_time
-    logger.debug(f"'{agent_name}' predict time: {predict_time:.2f}s")
+    logger.debug(f"'{agent_name}' predict time: {predict_time:.2f}s {memory_usage=:.2f}MB")
+
+    memory_usage = max(memory_usage, psutil.Process().memory_info().rss / 1_000_000)
 
     accuracy = metric(predictions, task.y_test)
-    logger.debug(f"'{agent_name}' accuracy: {accuracy:.2f}s")
+    logger.debug(f"'{agent_name}' accuracy: {accuracy:.2f} {memory_usage=:.2f}MB")
 
     return TrainPredictResult(
         y_test=predictions,
         accuracy=accuracy,
         train_time=train_time,
-        predict_time=predict_time
+        predict_time=predict_time,
+        max_memory_usage=memory_usage
     )
 
 def train_predict_confidence(
@@ -68,23 +81,31 @@ def train_predict_confidence(
 ) -> TrainPredictConfidenceResult:
     agent.reset()
 
+    memory_usage = psutil.Process().memory_info().rss / 1_000_000
+
     start_time = time.time()
     agent.train(task.X_train, task.y_train)
     train_time = time.time() - start_time
-    logger.debug(f"'{agent_name}' training time: {train_time:.2f}s")
+    logger.debug(f"'{agent_name}' training time: {train_time:.2f}s {memory_usage=:.2f}MB")
+
+    memory_usage = max(memory_usage, psutil.Process().memory_info().rss / 1_000_000)
 
     start_time = time.time()
     predictions = agent.predict(task.X_test)
     predict_time = time.time() - start_time
-    logger.debug(f"'{agent_name}' predict time: {predict_time:.2f}s")
+    logger.debug(f"'{agent_name}' predict time: {predict_time:.2f}s {memory_usage=:.2f}MB")
+
+    memory_usage = max(memory_usage, psutil.Process().memory_info().rss / 1_000_000)
 
     start_time = time.time()
     confidences = np.max(agent.predict_proba(task.X_test), axis=1)
     predict_confidence_time = time.time() - start_time
-    logger.debug(f"'{agent_name}' predict confidence time: {predict_confidence_time:.2f}s")
+    logger.debug(f"'{agent_name}' predict confidence time: {predict_confidence_time:.2f}s {memory_usage=:.2f}MB")
+
+    memory_usage = max(memory_usage, psutil.Process().memory_info().rss / 1_000_000)
 
     accuracy = metric(predictions, task.y_test)
-    logger.debug(f"'{agent_name}' accuracy: {accuracy:.2f}s")
+    logger.debug(f"'{agent_name}' accuracy: {accuracy:.2f} {memory_usage=:.2f}MB")
 
     return TrainPredictConfidenceResult(
         predictions=predictions,
@@ -92,5 +113,6 @@ def train_predict_confidence(
         accuracy=accuracy,
         train_time=train_time,
         predict_time=predict_time,
-        predict_confidence_time=predict_confidence_time
+        predict_confidence_time=predict_confidence_time,
+        max_memory_usage=memory_usage
     )

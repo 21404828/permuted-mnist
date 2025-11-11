@@ -4,7 +4,6 @@ from typing import (
 )
 
 import logging
-import time
 
 from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.pipeline import Pipeline

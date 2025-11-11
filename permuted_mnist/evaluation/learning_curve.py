@@ -6,7 +6,6 @@ from typing import (
 )
 
 import numpy as np
-import time
 import matplotlib.pyplot as plt
 
 from .metric import metric

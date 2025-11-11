@@ -13,6 +13,7 @@ class TaskReport(BaseModel):
     accuracy: float
     train_time: float
     predict_time: float
+    max_memory_usage: float
 
 
 class AgentReport(BaseModel):
@@ -48,6 +49,10 @@ class AgentReport(BaseModel):
     def total_time(self):
         return np.sum([report.train_time + report.predict_time for report in self.task_reports])
 
+    @property
+    def max_memory_usage(self):
+        return np.max([report.max_memory_usage for report in self.task_reports])
+
     @classmethod
     def load(cls, name: str) -> Self:
         with open(os.path.join(".cache", f"{name}.json"), "r") as file_pipe:
@@ -61,7 +66,7 @@ class AgentReport(BaseModel):
         
     def __str__(self) -> str:
         return (
-            f"{'Agent':<20} {'Mean Acc':<12} {'Std Acc':<12} {'Min Acc':<12} {'Max Acc':<12} {'Total Time':<12}"
+            f"{'Agent':<20} {'Mean Acc':<12} {'Std Acc':<12} {'Min Acc':<12} {'Max Acc':<12} {'Total Time':<12} {'Max Memory Usage':<12}"
             f"\n{'-'*80}"
             "\n"
             f"{self.name:<20} "
@@ -69,7 +74,8 @@ class AgentReport(BaseModel):
             f"{self.std_accuracy:<12.2%} "
             f"{self.min_accuracy:<12.2%} "
             f"{self.max_accuracy:<12.2%} "
-            f"{self.total_time:<12.2f}s"
+            f"{self.total_time:<12.2f}s "
+            f"{self.max_memory_usage:<12.2f}MB"
         )
 
 class AgentReportComparison():

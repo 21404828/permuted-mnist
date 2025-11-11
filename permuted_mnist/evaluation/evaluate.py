@@ -38,7 +38,8 @@ def evaluate(
         report.task_reports.append(TaskReport(
             accuracy=result.accuracy,
             train_time=result.train_time,
-            predict_time=result.predict_time
+            predict_time=result.predict_time,
+            max_memory_usage=result.max_memory_usage
         ))
 
     report.save()

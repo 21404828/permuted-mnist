@@ -16,4 +16,3 @@ model = Pipeline([
 ])
 
 RBFSVMAgent = make_sklearn_agent(model)
-"""Like the NystroemSVMAgent, this is an approximation of an SVM. The gaussian kernel used here performs worst than the polynomial so it was given up."""

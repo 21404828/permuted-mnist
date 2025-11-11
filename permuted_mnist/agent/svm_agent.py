@@ -3,10 +3,6 @@ from imblearn.pipeline import Pipeline
 from sklearn.decomposition import PCA
 
 from .protocol import make_sklearn_agent
-from .common import (
-    Downsampler,
-    Subsampler
-)
 
 model = Pipeline([
     ("pca", PCA(n_components=75)),
@@ -20,6 +16,3 @@ model = Pipeline([
 
 
 SVMAgent = make_sklearn_agent(model)
-"""Base SVM agent using a polynomial kernel.
-
-Now starting of with a PCA, which, frustratingly, performs better than subsampling or downsampling."""

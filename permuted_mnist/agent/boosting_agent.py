@@ -1,7 +1,6 @@
 from sklearn.pipeline import Pipeline
 from sklearn.decomposition import PCA
-from sklearn.neighbors import KNeighborsClassifier
-from sklearn.ensemble import GradientBoostingClassifier, HistGradientBoostingClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier
 
 from .protocol import make_sklearn_agent
 

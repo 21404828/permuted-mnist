@@ -1,30 +1,16 @@
 from __future__ import annotations
 from typing import (
-    List,
-    Tuple,
-    Dict,
-    Any,
-    overload,
     Optional,
-    Tuple
 )
 
 import logging
 
 from sklearn.base import BaseEstimator, ClassifierMixin
-from sklearn.pipeline import Pipeline
-from sklearn.kernel_approximation import Nystroem, RBFSampler, PolynomialCountSketch
-from sklearn.linear_model import SGDClassifier, LogisticRegression
-from sklearn.pipeline import Pipeline
-from sklearn.decomposition import PCA
-from sklearn.neighbors import KNeighborsClassifier, NeighborhoodComponentsAnalysis, RadiusNeighborsClassifier
-from sklearn.svm import SVC
-from sklearn.base import clone, BaseEstimator, ClassifierMixin
-from sklearn.kernel_approximation import Nystroem
+from sklearn.kernel_approximation import Nystroem, RBFSampler
 from sklearn.linear_model import SGDClassifier
-from sklearn.pipeline import Pipeline
-from sklearn.decomposition import PCA
 from sklearn.neighbors import KNeighborsClassifier
+from sklearn.svm import SVC
+from sklearn.decomposition import PCA
 
 import numpy as np
 
@@ -146,9 +132,6 @@ class LittleBoyIIIClassifier(BaseEstimator, ClassifierMixin):
         self.svm = SVC(
             kernel="poly",
             cache_size=3000,
-        )
-        self.knn = KNeighborsClassifier(
-            n_neighbors=5,
         )
         self.random_state = random_state
         self.gaussian_confidence_threshold = gaussian_confidence_threshold

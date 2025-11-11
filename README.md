@@ -19,8 +19,8 @@ Requires python3.12+, see [Contributing](#contributing) as we don't publish buil
 Run with 
 
 ```bash
-permutated_mnist <command>                  # If built and installed
 uv run permutated_mnist <command>           # If dev
+permutated_mnist <command>                  # If built and installed
 docker run permutated_mnist:dev <command>   # If built (image)
 ```
 
@@ -130,20 +130,47 @@ Run the test suite with
 uv run pytest -vv --log-cli-level DEBUG
 ```
 
-#### TODO
+#### TODO 
 
-- [x] Performance : >98%
-  > 98.32% reproductible accuracy, 99.71% with `unreasonable_cheat` submission (which included a very sophisticated ML algorithm of esperance regression and so was completely unfairly shot down)
-- [x] README : overview, installation, usage examples, repository structure
-  > Overview is short but well linked to well descriptive ressources. 
-  > Structure is short but so is the codebase.
-- [x] Python Packaging : clean modular code, documentation
-  > Not too much documentation by choice because proper typing and naming often make it redundant and bloated.
-- [ ] Notebook : Package usage, methodology, benchmarks, theoretical aspects
-  > **WIP** Wurrently writing proper experiments, will then put everything into a coherent whole (I hate notebooks).
-- [ ] Reproductibility : installation and reproductible experiments.
-  > **WIP** See the `experiments` directory.
-- [ ] _Bonus : Paper research and implementation_
-  > Found some stuff about approximating a SVM using a nystroem approximation and SGD, which is exactly what we do.
-- [x] _Bonus : Github Actions and CI tests_
-- [x] _Bonus : Docker deployment_
+- [x] Code Quality & Structure
+
+  - [x] Package installable via pip/project.toml (3pts)
+  - [x] Clear functions <50 lines, no duplication (2pts)
+  - [x] Clear separation: agents/evaluation/utils/... modules (2pts)
+  - [x] No unused imports/functions (2pt)
+
+      _We voluntarily kept now unused common pre/post-processing functions and ensemble methods in `permuted_mnist/agent/common/` because they may be useful for further model experiments._
+
+  - [x] Syntax and variables are meaningful (1pt)
+
+- [x] Evaluation Package
+
+  - [x] Evaluation and metrics implementations (3pts)
+  - [x] Performance comparison table/plot (2pts) 
+  - [x] Resources: Memory/time tracking system (2pts)
+  - [x] Easy Reproducibility (2pts)
+  - [x] Save/load trained agents/model (1pt)
+
+- [x] Benchmark Algorithms
+
+  - [x] Distinct algorithms implemented (5pts)
+  - [x] Documented hyperparameter choices (3pts) _(cf. notebook)_
+  - [x] Failed experiments documented (2pts) _(cf. notebook)_
+
+- [x] Resume Notebook (report.ipynb)
+
+  _(cf. notebook)_
+
+- [x] README & Documentation
+
+  - [x] Installation works in one command (2pts)
+  - [x] Training/evaluation example commands (1pt)
+  - [x] Repository structure diagram (1pt)
+  - [x] Dependencies list with versions (1pt)
+
+
+- [x] CI/CD Pipeline
+
+  - [x] GitHub Actions
+  - [x] unit tests
+  - [x] automated evaluation runs
