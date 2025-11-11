@@ -1,8 +1,11 @@
 """
 PermutedMNIST environment module
 """
-from .permuted_mnist import (
+from .env import (
     Env,
     Task,
-    DataLoader
+)
+from .data_loader import (
+    DataLoader,
+    Dataset
 )

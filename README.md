@@ -19,8 +19,8 @@ Requires python3.12+, see [Contributing](#contributing) as we don't publish buil
 Run with 
 
 ```bash
-permutated_mnist <command>                  # If built and installed
 uv run permutated_mnist <command>           # If dev
+permutated_mnist <command>                  # If built and installed
 docker run permutated_mnist:dev <command>   # If built (image)
 ```
 
@@ -112,10 +112,14 @@ Note : We switched to a larger ubuntu-based image so that scipy doesn't need to 
 
 #### Project Structure
 
+- `permuted_mnist/__main__.py` : Entrypoint. Command-Line Interface.
 - `permuted_mnist/agent/` : Agent code.
-- `permuted_mnist/{env,data}/` : The data and environment provided by ML-Arena.
-- `permuted_mnist/evaluation/` : Evaluation logic **WIP**.
+- `permuted_mnist/agent/protocol.py` : Agent protocol.
+- `permuted_mnist/agent/common/` : Some custom pre/post-processing pipelines and a custom ensemble classifier.
+- `permuted_mnist/{env,data}/` : The data and environment provided by ML-Arena. Reworked to support custom operations.
+- `permuted_mnist/evaluation/` : Evaluation logic : metric, learning curve, evaluation reports, etc
 - `submissions/<name>/agent.py` : Submitted agents.
+- `experiments/` : Reproductible experiments (using code from `permuted_mnist` but basically useless to include in the python package).
 - `test/` : Tests
 
 #### Test Suite
@@ -125,3 +129,48 @@ Run the test suite with
 ```bash
 uv run pytest -vv --log-cli-level DEBUG
 ```
+
+#### TODO 
+
+- [x] Code Quality & Structure
+
+  - [x] Package installable via pip/project.toml (3pts)
+  - [x] Clear functions <50 lines, no duplication (2pts)
+  - [x] Clear separation: agents/evaluation/utils/... modules (2pts)
+  - [x] No unused imports/functions (2pt)
+
+      _We voluntarily kept now unused common pre/post-processing functions and ensemble methods in `permuted_mnist/agent/common/` because they may be useful for further model experiments._
+
+  - [x] Syntax and variables are meaningful (1pt)
+
+- [x] Evaluation Package
+
+  - [x] Evaluation and metrics implementations (3pts)
+  - [x] Performance comparison table/plot (2pts) 
+  - [x] Resources: Memory/time tracking system (2pts)
+  - [x] Easy Reproducibility (2pts)
+  - [x] Save/load trained agents/model (1pt)
+
+- [x] Benchmark Algorithms
+
+  - [x] Distinct algorithms implemented (5pts)
+  - [x] Documented hyperparameter choices (3pts) _(cf. notebook)_
+  - [x] Failed experiments documented (2pts) _(cf. notebook)_
+
+- [x] Resume Notebook (report.ipynb)
+
+  _(cf. notebook)_
+
+- [x] README & Documentation
+
+  - [x] Installation works in one command (2pts)
+  - [x] Training/evaluation example commands (1pt)
+  - [x] Repository structure diagram (1pt)
+  - [x] Dependencies list with versions (1pt)
+
+
+- [x] CI/CD Pipeline
+
+  - [x] GitHub Actions
+  - [x] unit tests
+  - [x] automated evaluation runs

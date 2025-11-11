@@ -7,3 +7,4 @@ from .knn_agent import KNNAgent
 from .nystroem_svm_knn_fallback_agent import NystroemSVMKNNAgent
 from .dev_agent import DevAgent
 from .boosting_agent import BoostingAgent
+from .little_boy_agent import LittleBoyAgent

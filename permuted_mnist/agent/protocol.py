@@ -95,5 +95,10 @@ def make_sklearn_agent(model: Pipeline) -> Type[Agent]:
             X_test = self._preprocess(X_test)
 
             return self.model.predict(X_test)
+
+        def predict_proba(self, X_test: np.ndarray) -> np.ndarray:
+            X_test = self._preprocess(X_test)
+
+            return self.model.predict_proba(X_test)
         
     return ModelAgent

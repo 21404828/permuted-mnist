@@ -11,19 +11,17 @@ from .common import (
 
 model = ConfidenceEnsemble(
     Pipeline([
-        ("pca", PCA(n_components=75, random_state=42)),
+        ("pca", PCA(n_components=75)),
         ("feature_map", Nystroem(
             kernel="polynomial",
             gamma=0.02,
             degree=3,
             n_components=2500,
             n_jobs=2,
-            random_state=42
         )),
         ("svm", SGDClassifier(
             loss="modified_huber",
             n_jobs=2,
-            random_state=42
         ))
     ]),
     Pipeline([

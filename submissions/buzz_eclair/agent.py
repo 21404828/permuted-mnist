@@ -35,21 +35,6 @@ model = Pipeline([
 
 
 class Agent():
-    """An agent that uses a polynomial feature map and SGD classifier to approximate a quicker SVM.
-
-    Now starting of with a linear PCA (which I do not understand why it performs better when placed before the feature map).
-
-    The feature map uses the Nystroem algorithm to approximate a polynomial kernel. Its parameters have been optimized.
-    The `n_components` perform best at around 3500, but great results are obtained at 3000, and decent ones from 1000.
-
-    The SGD classifier uses the modified_huber loss, which is a variant of the hinge loss (SVM). It was originaly tested to
-    do soft voting from an ensemble of classifiers, but was kept because it simply performs better than the hinge loss.
-
-    Feature reduction is unecessary since this classifier is fast enough.
-
-    Feature augmentation strangely leads to worst performance, probably due to the shuffled nature of the dataset ?
-    """
-
     kwargs: Dict[str, Any]
     model: Pipeline
 

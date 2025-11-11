@@ -4,16 +4,14 @@ Simplified Permuted MNIST Environment for Supervised Learning
 from typing import (
     Optional,
     NamedTuple,
-    Tuple,
-    List
 )
-
-import os
-import re
 
 import numpy as np
 
-import skimage
+from .data_loader import (
+    DataLoader,
+    Dataset
+)
 
 class Task(NamedTuple):
     X_train: np.ndarray
@@ -24,58 +22,6 @@ class Task(NamedTuple):
 
     label_permutation: Optional[np.ndarray] = None
     pixel_permutation: Optional[np.ndarray] = None
-
-class DataLoader():
-    def __init__(self) -> None:
-        data_dir = os.path.join(os.path.dirname(__file__), "..", "data")
-
-        self.train_images = np.load(os.path.join(data_dir, "mnist_train_images.npy")).astype(np.uint8)
-        self.train_labels = np.load(os.path.join(data_dir, "mnist_train_labels.npy")).astype(np.uint8)
-        self.test_images = np.load(os.path.join(data_dir, "mnist_test_images.npy")).astype(np.uint8)
-        self.test_labels = np.load(os.path.join(data_dir, "mnist_test_labels.npy")).astype(np.uint8)
-
-        self.train_size = self.train_images.shape[0]
-        self.test_size = self.test_images.shape[0]
-
-    def save(self, dir: str = os.getcwd(), n: int = 1):
-        indices = np.random.choice(self.test_size, n)
-        images = self.test_images[indices]
-        labels = self.test_labels[indices]
-
-        for label, image in zip(labels, images):
-            skimage.io.imsave(os.path.join(dir, f"{label}-{str(hash(str(image)))}.png"), image)
-
-    def load(self, dir_or_file: str = os.getcwd()) -> Tuple[List[str], np.ndarray, np.ndarray]:
-        if os.path.isfile(dir_or_file):
-            file = dir_or_file
-
-            if match := re.search(r"^(\d)-.+.png$", file):
-                label = int(match[1])
-            else:
-                raise ValueError(f"{file} not recognized as an extracted image")
-            
-            image = skimage.io.imread(file)
-
-            return [file], np.array([image]), np.array([label])
-        else:
-            files = []
-            labels = []
-            images = []
-
-            for file in os.listdir(dir_or_file):
-                if match := re.search(r"^(\d)-.+.png$", file):
-                    label = int(match[1])
-                    image = skimage.io.imread(file)
-
-                    files.append(file)
-                    labels.append(label)
-                    images.append(image)
-
-            if not images:
-                raise ValueError(f"{dir_or_file} doesn't seem to contain any extracted images")
-            
-            return files, np.array(images), np.array(labels)
-
     
 
 class Env():
@@ -83,16 +29,20 @@ class Env():
 
     def __init__(
         self,
-        n: int = 1,
+        n_tasks: int = 1,
         seed: Optional[int] = None,
         permute_labels: bool = True,
-        permute_pixels: bool = True
+        permute_pixels: bool = True,
+        n_samples: Optional[int] = None
     ):
-        self.n = n
+        self.n = n_tasks
         self.i = 0
         self.rng = np.random.RandomState(seed)
 
-        self.data = DataLoader()
+        if n_samples is None:
+            self.data = DataLoader().sample
+        else:
+            self.data = DataLoader().subsamble(n_samples, seed=seed)
 
         self.permute_labels = permute_labels
         self.permute_pixels = permute_pixels
@@ -112,7 +62,7 @@ class Env():
         else:
             raise ValueError(f"Incompatible permutation and array shapes")
 
-    def _make_task(self):
+    def make_task(self):
         train_indices = self.rng.permutation(self.data.train_size)
         test_indices = self.rng.permutation(self.data.test_size)
 
@@ -153,10 +103,5 @@ class Env():
         
         self.i += 1
 
-        return self._make_task()
-
-
-    def evaluate(self, predictions: np.ndarray, true_labels: np.ndarray) -> float:
-        return np.mean(predictions == true_labels)
-
+        return self.make_task()
 

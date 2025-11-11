@@ -1,15 +1,10 @@
 from typing import (
-    Tuple,
     Optional,
-    overload,
-    Tuple,
-    List
 )
 
 import numpy as np
 
-from sklearn.base import BaseEstimator, TransformerMixin
-from sklearn.model_selection import train_test_split
+from sklearn.base import BaseEstimator
 from scipy.ndimage import rotate, shift
 
 def augment_rotations(X: np.ndarray, y: np.ndarray, delta: float = 5):
