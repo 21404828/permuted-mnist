@@ -39,7 +39,10 @@ class Env():
         self.i = 0
         self.rng = np.random.RandomState(seed)
 
-        self.data = DataLoader().subsamble(n_samples, seed=seed)
+        if n_samples is None:
+            self.data = DataLoader().sample
+        else:
+            self.data = DataLoader().subsamble(n_samples, seed=seed)
 
         self.permute_labels = permute_labels
         self.permute_pixels = permute_pixels

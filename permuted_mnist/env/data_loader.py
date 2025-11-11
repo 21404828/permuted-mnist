@@ -55,11 +55,11 @@ class DataLoader():
         )
 
     def subsamble(self, n: Optional[int] = None, seed: Optional[int] = None) -> Dataset:
-        if n is None:
+        if n is None or n >= self.train_size:
             return self.sample
         
         n_train = max(0, min(n, self.train_size))
-        n_test = math.ceil(n_train / self.train_size * self.test_size)
+        n_test = max(0, math.ceil(n_train / self.train_size * self.test_size))
 
         train_images, _, train_labels, _ = train_test_split(
             self.train_images, 

@@ -112,10 +112,14 @@ Note : We switched to a larger ubuntu-based image so that scipy doesn't need to 
 
 #### Project Structure
 
+- `permuted_mnist/__main__.py` : Entrypoint. Command-Line Interface.
 - `permuted_mnist/agent/` : Agent code.
-- `permuted_mnist/{env,data}/` : The data and environment provided by ML-Arena.
-- `permuted_mnist/evaluation/` : Evaluation logic **WIP**.
+- `permuted_mnist/agent/protocol.py` : Agent protocol.
+- `permuted_mnist/agent/common/` : Some custom pre/post-processing pipelines and a custom ensemble classifier.
+- `permuted_mnist/{env,data}/` : The data and environment provided by ML-Arena. Reworked to support custom operations.
+- `permuted_mnist/evaluation/` : Evaluation logic : metric, learning curve, evaluation reports, etc
 - `submissions/<name>/agent.py` : Submitted agents.
+- `experiments/` : Reproductible experiments (using code from `permuted_mnist` but basically useless to include in the python package).
 - `test/` : Tests
 
 #### Test Suite
@@ -125,3 +129,21 @@ Run the test suite with
 ```bash
 uv run pytest -vv --log-cli-level DEBUG
 ```
+
+#### TODO
+
+- [x] Performance : >98%
+  > 98.32% reproductible accuracy, 99.71% with `unreasonable_cheat` submission (which included a very sophisticated ML algorithm of esperance regression and so was completely unfairly shot down)
+- [x] README : overview, installation, usage examples, repository structure
+  > Overview is short but well linked to well descriptive ressources. 
+  > Structure is short but so is the codebase.
+- [x] Python Packaging : clean modular code, documentation
+  > Not too much documentation by choice because proper typing and naming often make it redundant and bloated.
+- [ ] Notebook : Package usage, methodology, benchmarks, theoretical aspects
+  > **WIP** Wurrently writing proper experiments, will then put everything into a coherent whole (I hate notebooks).
+- [ ] Reproductibility : installation and reproductible experiments.
+  > **WIP** See the `experiments` directory.
+- [ ] _Bonus : Paper research and implementation_
+  > Found some stuff about approximating a SVM using a nystroem approximation and SGD, which is exactly what we do.
+- [x] _Bonus : Github Actions and CI tests_
+- [x] _Bonus : Docker deployment_

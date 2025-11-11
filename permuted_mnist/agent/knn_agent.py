@@ -6,7 +6,7 @@ from .protocol import make_sklearn_agent
 
 
 model = Pipeline([
-    ("pca", PCA(n_components=75, random_state=42)),
+    ("pca", PCA(n_components=75)),
     # ("nca", NeighborhoodComponentsAnalysis(n_components=25)), # Way too slow
     ("knn", KNeighborsClassifier(
         metric="cosine",

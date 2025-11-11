@@ -9,13 +9,12 @@ from .common import (
 )
 
 model = Pipeline([
-    ("pca", PCA(n_components=75, random_state=42)),
+    ("pca", PCA(n_components=75)),
     # ("subsampler", Subsampler(subsample_size=30000, random_state=42)),
     # ("sownsampler", Downsampler(downsample_size=18)),
     ("svm", SVC(
         kernel="poly",
         cache_size=3000,
-        random_state=42
     ))
 ])
 

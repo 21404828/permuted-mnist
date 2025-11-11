@@ -1,23 +1,18 @@
 from typing import (
     Optional,
-    Generator
 )
 
 import logging
 
-import numpy as np
-import time
-
 from ..env import (
     Env,
-    Task
 )
 from ..agent import Agent
 from .report import (
     TaskReport,
     AgentReport
 )
-from .metric import metric
+from .train_predict import train_predict
 
 logger = logging.getLogger(__file__)
 
@@ -38,25 +33,12 @@ def evaluate(
 
 
     for task in env:
-        agent.reset()
-
-        start_time = time.time()
-        agent.train(task.X_train, task.y_train)
-        train_time = time.time() - start_time
-        logger.debug(f"Training time: {train_time:.2f}s")
-
-        start_time = time.time()
-        predictions = agent.predict(task.X_test)
-        predict_time = time.time() - start_time
-        logger.debug(f"Prediction time: {predict_time:.4f}s")
-
-        accuracy = metric(predictions, task.y_test)
-        logger.debug(f"Accuracy: {accuracy:.2%}")
+        result = train_predict(agent, task=task, agent_name=agent_name)
 
         report.task_reports.append(TaskReport(
-            accuracy=accuracy,
-            train_time=train_time,
-            predict_time=predict_time
+            accuracy=result.accuracy,
+            train_time=result.train_time,
+            predict_time=result.predict_time
         ))
 
     report.save()

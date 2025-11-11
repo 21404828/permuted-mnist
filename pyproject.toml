@@ -30,6 +30,7 @@ dependencies = [
 [dependency-groups]
 dev = [
   "matplotlib>=3.10.7",
+  "pyqt6>=6.9.1",
   "pytest",
 ]
 

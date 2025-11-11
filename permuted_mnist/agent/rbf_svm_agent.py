@@ -8,12 +8,10 @@ model = Pipeline([
     ("feature_map", RBFSampler(
         gamma=0.02,
         n_components=3500, 
-        random_state=42
     )),
     ("svm", SGDClassifier(
         loss="modified_huber",
         n_jobs=2,
-        random_state=42
     ))
 ])
 

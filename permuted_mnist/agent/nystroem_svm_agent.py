@@ -23,19 +23,17 @@ from .protocol import make_sklearn_agent
 # ])
 
 model = Pipeline([
-    ("pca", PCA(n_components=75, random_state=42)),
+    ("pca", PCA(n_components=75)),
     ("feature_map", Nystroem(
         kernel="polynomial",
         gamma=0.02,
         degree=3,
         n_components=2500, # 3500 for best results, but blows up the 1 minute deadline (on the CI machine, runs just fine in ~25s on mine)
         n_jobs=2,
-        random_state=42
     )),
     ("svm", SGDClassifier(
         loss="modified_huber",
         n_jobs=2,
-        random_state=42
     ))
 ])
 

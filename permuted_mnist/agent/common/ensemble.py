@@ -31,7 +31,12 @@ class ConfidenceEnsemble(BaseEstimator, ClassifierMixin):
         proba1 = np.max(self.clf1.predict_proba(X), axis=1)
         low_confidence_mask = proba1 < self.train_threshold
 
+        while np.sum(low_confidence_mask.astype(int)) < 5:
+            self.train_threshold += 0.01
+            low_confidence_mask = proba1 < self.train_threshold
+
         self.clf2.fit(X[low_confidence_mask], y[low_confidence_mask])
+
         return self
     
     def predict(self, X):

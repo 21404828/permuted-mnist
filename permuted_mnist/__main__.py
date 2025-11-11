@@ -17,12 +17,13 @@ from permuted_mnist.agent import (
     KNNAgent,
     NystroemSVMKNNAgent,
     DevAgent,
-    BoostingAgent
+    BoostingAgent,
+    LittleBoyAgent
 )
 
 from submissions.buzz_eclair.agent import Agent as BuzzEclairAgent
 from submissions.fat_man.agent import Agent as FatManAgent
-from submissions.little_boy.agent import Agent as LittleBoyAgent
+# from submissions.little_boy.agent import Agent as LittleBoyAgent
 
 logger = logging.getLogger(__file__)
 
