@@ -12,9 +12,9 @@ classifiers = [
     "Development Status :: 3 - Alpha",
 ]
 
-authors = [{ name = "Pierre Fontbonne", email = "pierre.fontbonne@etu.sorbonne-universite.fr" }]
+authors = [{ name = "Pierre Fontbonne", email = "pierre.fontbonne@etu.sorbonne-universite.fr" },{ name = "Tom De Oliveira", email = "tom.de_oliveira@etu.sorbonne-universite.fr" }]
 maintainers = [
-    { name = "Pierre Fontbonne", email = "pierre.fontbonne@etu.sorbonne-universite.fr" },
+    { name = "Pierre Fontbonne", email = "pierre.fontbonne@etu.sorbonne-universite.fr" },{ name = "Tom De Oliveira", email = "tom.de_oliveira@etu.sorbonne-universite.fr" }
 ]
 license = "MIT"
 
